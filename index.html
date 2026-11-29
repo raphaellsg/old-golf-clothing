@@ -1,69 +1,262 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Old Golf Clothing</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swing Libre · Pantalon de golf ample</title>
+<meta name="description" content="Le pantalon de golf ample et structuré, pensé en France pour les golfeurs de moins de 30 ans. Inscrivez-vous sur la liste d'attente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Noir et blanc, une seule touche de rouge (boutons, petits repères). */
+:root{
+  --bg:#FFFFFF; --ink:#0B0B0B; --muted:#5E5E5E; --line:#DADADA; --soft:#F4F4F4;
+  --red:#C8102E; --red-ink:#FFFFFF; --band:#0B0B0B; --band-ink:#FFFFFF; --band-muted:#A9A9A9;
+  --display:"Archivo","Arial Black",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+img,svg{max-width:100%}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;font-stretch:115%}
+p{margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.eyebrow.red{color:var(--red)}
+.small{font-size:.85rem;color:var(--muted);max-width:65ch}
+
+/* Bandeau noir */
+.top{background:var(--band);color:var(--band-ink)}
+.top .in{padding-block:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-stretch:125%;font-size:1.3rem;letter-spacing:.04em;text-transform:uppercase}
+.brand i{font-style:normal;color:var(--red)}
+.top nav{display:flex;gap:20px;font-size:.9rem}
+.top a{color:var(--band-ink);text-decoration:none}
+.top a:hover{color:var(--band-muted)}
+
+.hero{background:var(--band);color:var(--band-ink)}
+.hero .in{padding-block:40px 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero-text{display:flex;flex-direction:column;gap:22px;min-width:0}
+.hero h1{font-size:clamp(2.5rem,7.4vw,5.4rem);font-weight:800;font-stretch:125%;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{font-family:var(--display);font-stretch:70%;font-weight:600;font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--band-muted);letter-spacing:.02em}
+.lede{font-size:1.08rem;max-width:34em}
+.btn{display:inline-flex;align-self:flex-start;background:var(--red);color:var(--red-ink);font-weight:600;padding:14px 24px;border-radius:2px;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+figure{margin:0;border:1px solid #2A2A2A;padding:28px;display:flex;flex-direction:column;gap:14px;align-items:center}
+figure svg{width:100%;max-width:280px;height:auto}
+figcaption{font-size:.8rem;color:var(--band-muted);text-align:center}
+
+.section .in{padding-block:64px}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.spec{display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--ink);padding-top:16px;min-width:0}
+.spec:first-child{border-top-color:var(--red)}
+.spec h3{font-size:1.05rem;font-stretch:112%;font-weight:750}
+.spec p{color:var(--muted);font-size:.95rem}
+
+.sizes{background:var(--soft)}
+.sizes .in{display:flex;flex-direction:column;gap:18px}
+.table-wrap{overflow-x:auto;background:var(--bg);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:480px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--display);font-weight:800;font-stretch:120%;font-size:1.1rem}
+
+.join .in{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+.join-intro{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pill{display:inline-block;align-self:flex-start;border:1px solid var(--ink);padding:4px 10px;font-size:.8rem;font-weight:600}
+form{border:1px solid var(--ink);padding:26px;display:flex;flex-direction:column;gap:22px;min-width:0}
+label,legend{font-weight:600;font-size:.95rem}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.field{display:flex;flex-direction:column;gap:8px}
+input[type=email],input[type=number],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid #9A9A9A;border-radius:2px;padding:12px;width:100%}
+.euro{display:flex;align-items:center;gap:8px;max-width:220px}
+textarea{min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-block;padding:9px 16px;border:1px solid #9A9A9A;background:var(--bg);cursor:pointer}
+.chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.size span{font-family:var(--display);font-weight:800;font-stretch:120%;min-width:56px;text-align:center}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}
+.consent input{margin-top:4px;accent-color:var(--red)}
+.hp{position:absolute;left:-9999px}
+.status{font-size:.92rem}
+.status.err{color:var(--red);font-weight:600}
+.done{display:flex;flex-direction:column;gap:10px;border:1px solid var(--ink);padding:26px}
+.done h3{font-size:1.5rem;font-stretch:115%}
+button[disabled]{opacity:.6;cursor:wait}
+
+footer{background:var(--band);color:var(--band-muted);font-size:.82rem}
+footer .in{padding-block:28px;display:flex;flex-direction:column;gap:6px}
+
+@media (max-width:820px){
+  .hero .in,.join .in{grid-template-columns:1fr}
+  .specs{grid-template-columns:repeat(2,1fr)}
+  .top nav{display:none}
+}
+@media (max-width:460px){.specs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-    <header class="hero">
-        <nav class="nav">
-            <h1 class="logo">Old Golf Clothing</h1>
-            <ul>
-                <li><a href="#concept">Concept</a></li>
-                <li><a href="#produit">Pantalons</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+<div class="top"><div class="in">
+  <div class="brand">Swing <i>/</i> Libre</div>
+  <nav><a href="#produit">Le pantalon</a><a href="#tailles">Tailles</a><a href="#liste">Liste d'attente</a></nav>
+</div></div>
 
-        <div class="hero-content">
-            <h2>Le golf. Le vrai.</h2>
-            <p>Fini les pantalons trop serrés.  
-               Place au confort, au style et à l’élégance décontractée.</p>
-            <a href="#produit" class="btn">Découvrir la collection</a>
+<header class="hero"><div class="in">
+  <div class="hero-text">
+    <span class="eyebrow red">Modèle n°1 · Noir</span>
+    <h1>Le pantalon de golf <em>ample.</em></h1>
+    <p class="sub">Structuré, du départ du 1 jusqu'en ville.</p>
+    <p class="lede">Une jambe large qui ne gêne ni le swing ni la vue de la balle, un bas qui ne traîne pas sur le green, une taille bien ajustée. Pensé en France pour les golfeurs qui portent déjà ample au quotidien.</p>
+    <a class="btn" href="#liste">Rejoindre la liste d'attente</a>
+  </div>
+  <figure>
+    <svg viewBox="0 0 240 320" role="img" aria-label="Illustration schématique du pantalon noir ample, vue de face">
+      <path d="M62 18 H178 L186 60 L214 300 H136 L122 112 L118 112 L104 300 H26 L54 60 Z" fill="#161616" stroke="#5A5A5A" stroke-width="2"/>
+      <rect x="62" y="18" width="116" height="16" fill="#202020" stroke="#5A5A5A" stroke-width="1.5"/>
+      <g stroke="#4A4A4A" stroke-width="2" fill="none">
+        <line x1="88" y1="34" x2="80" y2="140"/><line x1="152" y1="34" x2="160" y2="140"/>
+        <path d="M120 34 V96"/><path d="M68 40 Q76 64 92 66"/><path d="M172 40 Q164 64 148 66"/>
+      </g>
+      <g fill="#2E2E2E"><rect x="72" y="14" width="6" height="24"/><rect x="117" y="14" width="6" height="24"/><rect x="162" y="14" width="6" height="24"/></g>
+      <circle cx="120" cy="26" r="3" fill="#C8102E"/>
+    </svg>
+    <figcaption>Illustration schématique, pas une photo du produit. Les photos du prototype arriveront après les essais.</figcaption>
+  </figure>
+</div></header>
+
+<section class="section" id="produit"><div class="in">
+  <div class="specs">
+    <div class="spec"><h3>Coupe ample, structurée</h3><p>Une pince par jambe, taille mi-haute. Large sans être démesuré.</p></div>
+    <div class="spec"><h3>Bas qui ne traîne pas</h3><p>Élastique discret au bas pour garder le pantalon propre au-dessus de la chaussure.</p></div>
+    <div class="spec"><h3>Tissu technique</h3><p>Extensible, séchage rapide, garde sa forme après la partie.</p></div>
+    <div class="spec"><h3>Sans logo</h3><p>Passants, braguette zippée avec bouton, deux poches avant inclinées, deux poches arrière passepoilées.</p></div>
+  </div>
+</div></section>
+
+<section class="section sizes" id="tailles"><div class="in">
+  <div><span class="eyebrow">Guide des tailles</span><h2>Quatre tailles, du S au XL</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Taille</th><th>Tour de taille US</th><th>Entrejambe standard</th><th>Entrejambe long</th><th>Longueur ext. estimée</th></tr></thead>
+      <tbody>
+        <tr><td>S</td><td>30–31 in</td><td>82,5 cm</td><td>87,5 cm</td><td>109 cm</td></tr>
+        <tr><td>M</td><td>32–33 in</td><td>83 cm</td><td>88 cm</td><td>110 cm</td></tr>
+        <tr><td>L</td><td>34–35 in</td><td>83,5 cm</td><td>88,5 cm</td><td>111 cm</td></tr>
+        <tr><td>XL</td><td>36–38 in</td><td>84 cm</td><td>89 cm</td><td>112 cm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Mesures indicatives, encore en cours de validation sur prototype. L'entrejambe se mesure de la fourche au bas, la longueur extérieure du haut de la ceinture au bas. Une seule longueur sera produite au lancement : dites-nous laquelle vous préférez.</p>
+</div></section>
+
+<section class="section join" id="liste"><div class="in">
+  <div class="join-intro">
+    <span class="eyebrow red">Liste d'attente</span>
+    <h2>Réservez votre place pour la première série</h2>
+    <p>La première série ne sera produite que si assez de golfeurs sont intéressés. Vos réponses décident des tailles et de la longueur.</p>
+    <span class="pill">Aucun paiement demandé</span>
+  </div>
+
+  <div>
+    <form id="interest-form" novalidate>
+      <div class="field">
+        <label for="email">Votre email</label>
+        <input type="email" id="email" name="email" placeholder="prenom@exemple.fr" autocomplete="email" required>
+      </div>
+
+      <fieldset>
+        <legend>Votre taille</legend>
+        <div class="chips">
+          <label class="chip size"><input type="radio" name="taille" id="size-s" value="S"><span>S</span></label>
+          <label class="chip size"><input type="radio" name="taille" id="size-m" value="M"><span>M</span></label>
+          <label class="chip size"><input type="radio" name="taille" id="size-l" value="L"><span>L</span></label>
+          <label class="chip size"><input type="radio" name="taille" id="size-xl" value="XL"><span>XL</span></label>
+          <label class="chip"><input type="radio" name="taille" id="size-other" value="Autre"><span>Autre / je ne sais pas</span></label>
         </div>
-    </header>
+      </fieldset>
 
-    <section id="concept" class="section">
-        <h2>Notre vision</h2>
-        <p>
-            Old Golf Clothing remet au goût du jour l’esprit du golf d’antan :  
-            des coupes amples, un confort total et un style intemporel.
-        </p>
-        <p>
-            Parce qu’un swing libre commence par un pantalon libre.
-        </p>
-    </section>
-
-    <section id="produit" class="section light">
-        <h2>Les pantalons Old Golf</h2>
-        <div class="cards">
-            <div class="card">
-                <h3>Coupe Décontractée</h3>
-                <p>Plus de liberté de mouvement, du tee au green.</p>
-            </div>
-            <div class="card">
-                <h3>Style Old School</h3>
-                <p>Inspiré des légendes du golf, revisité pour aujourd’hui.</p>
-            </div>
-            <div class="card">
-                <h3>Confort Toute la Journée</h3>
-                <p>Marcher, swinguer, vivre le golf sans contrainte.</p>
-            </div>
+      <fieldset>
+        <legend>Longueur de jambe</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="longueur" id="len-std" value="Standard"><span>Standard</span></label>
+          <label class="chip"><input type="radio" name="longueur" id="len-long" value="Long"><span>Long (grand)</span></label>
+          <label class="chip"><input type="radio" name="longueur" id="len-unsure" value="Je ne sais pas"><span>Je ne sais pas</span></label>
         </div>
-    </section>
+      </fieldset>
 
-    <section id="contact" class="section">
-        <h2>Rejoins le mouvement</h2>
-        <p>Tu en as marre des pantalons trop serrés ? Nous aussi.</p>
-        <p>Contact : <strong>contact@oldgolfclothing.com</strong></p>
-    </section>
+      <div class="field">
+        <label for="prix">Combien seriez-vous prêt à payer ce pantalon ?</label>
+        <div class="euro"><input type="number" id="prix" name="prix_max" min="0" max="1000" step="1" inputmode="numeric" placeholder="Votre montant"><span>€</span></div>
+      </div>
 
-    <footer>
-        <p>© 2025 Old Golf Clothing — Back to comfort.</p>
-    </footer>
+      <div class="field">
+        <label for="comment">Un commentaire ? <span class="small">(facultatif)</span></label>
+        <textarea id="comment" name="commentaire" maxlength="500" placeholder="Couleur souhaitée, ce qui vous gêne avec vos pantalons actuels…"></textarea>
+      </div>
 
+      <input class="hp" type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label class="consent" for="consent"><input type="checkbox" id="consent" name="consentement" value="oui"> J'accepte d'être recontacté par email au sujet du lancement. Mon email ne sera ni vendu ni partagé.</label>
+
+      <button type="submit" class="btn" id="submit">M'inscrire sur la liste</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <h3>Merci, c'est noté.</h3>
+      <p>Vous serez prévenu par email dès que la première série sera disponible en précommande.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <p>Swing Libre est un nom provisoire. L'illustration et les mesures sont des hypothèses de travail.</p>
+  <p>Page de liste d'attente : aucune vente ni paiement n'a lieu ici.</p>
+</div></footer>
+
+<script>
+// Adresse du service qui reçoit les réponses (Formspree, par exemple "https://formspree.io/f/xxxxxxx").
+// Tant qu'elle est vide, le formulaire affiche qu'il n'est pas encore ouvert.
+const FORM_ENDPOINT = "";
+
+(function(){
+  const form = document.getElementById('interest-form');
+  const statusEl = document.getElementById('status');
+  const btn = document.getElementById('submit');
+  const val = (n) => { const el = form.querySelector('input[name="'+n+'"]:checked'); return el ? el.value : ''; };
+  const setStatus = (msg, err) => { statusEl.textContent = msg; statusEl.classList.toggle('err', !!err); };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus("Indiquez une adresse email valide, par exemple prenom@exemple.fr.", true);
+    if (!val('taille')) return setStatus("Choisissez votre taille, ou « Autre / je ne sais pas ».", true);
+    if (!form.consent.checked) return setStatus("Cochez la case pour qu'on puisse vous prévenir du lancement.", true);
+    if (!FORM_ENDPOINT) return setStatus("Les inscriptions ouvrent très bientôt. Revenez dans quelques jours.", true);
+
+    btn.disabled = true; setStatus('Envoi en cours…');
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      form.hidden = true; document.getElementById('done').hidden = false;
+    } catch (err) {
+      btn.disabled = false;
+      setStatus("Votre inscription n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.", true);
+    }
+  });
+})();
+</script>
 </body>
 </html>
